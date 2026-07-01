@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://ehhr74n52kir"]
+
+[ext_resource type="Script" uid="uid://d0l8t2evihnlm" path="res://Scripts/plant.gd" id="1_fgu4o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fgu4o"]
+size = Vector2(42, 61)
+
+[node name="Plant" type="Area2D" groups=["plants"]]
+script = ExtResource("1_fgu4o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 1.5)
+shape = SubResource("RectangleShape2D_fgu4o")

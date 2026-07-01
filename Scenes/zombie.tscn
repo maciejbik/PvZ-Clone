@@ -1,0 +1,90 @@
+[gd_scene load_steps=8 format=3 uid="uid://bdpb8embua7k3"]
+
+[ext_resource type="Script" uid="uid://dca0rmd3reare" path="res://Scripts/zombie.gd" id="1_h3kin"]
+[ext_resource type="Texture2D" uid="uid://ccc4pwi2ejjuc" path="res://Sprites/zombie_fingerman.png" id="2_n70j1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n70j1"]
+size = Vector2(59, 86)
+
+[sub_resource type="Animation" id="Animation_iyl7r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_n70j1"]
+resource_name = "walking"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_vy0uf"]
+resource_name = "eating"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [10, 11, 12]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vy0uf"]
+_data = {
+&"RESET": SubResource("Animation_iyl7r"),
+&"eating": SubResource("Animation_vy0uf"),
+&"walking": SubResource("Animation_n70j1")
+}
+
+[node name="Zombie" type="Area2D" groups=["zombies"]]
+collision_layer = 2
+script = ExtResource("1_h3kin")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -3)
+shape = SubResource("RectangleShape2D_n70j1")
+
+[node name="EatTimer" type="Timer" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -15)
+scale = Vector2(1.53125, 1.53125)
+texture = ExtResource("2_n70j1")
+hframes = 13
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_vy0uf")
+}
+autoplay = "walking"
+speed_scale = 0.6
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="EatTimer" to="." method="_on_eat_timer_timeout"]

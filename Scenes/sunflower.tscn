@@ -1,0 +1,97 @@
+[gd_scene load_steps=8 format=3 uid="uid://di12sdo38jd0u"]
+
+[ext_resource type="PackedScene" uid="uid://ehhr74n52kir" path="res://Scenes/plant.tscn" id="1_1m61m"]
+[ext_resource type="Script" uid="uid://vxliumd2bpno" path="res://Scripts/sunflower.gd" id="2_u8tcu"]
+[ext_resource type="Texture2D" uid="uid://bywmcibilxeyr" path="res://Sprites/sunflower_new.png" id="3_tgsc0"]
+
+[sub_resource type="Animation" id="Animation_pda51"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_iw5r0"]
+resource_name = "produce_sun"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [4, 5, 6]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"produce_sun"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_76lkt"]
+resource_name = "idle"
+length = 0.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ev5vf"]
+_data = {
+&"RESET": SubResource("Animation_pda51"),
+&"idle": SubResource("Animation_76lkt"),
+&"produce_sun": SubResource("Animation_iw5r0")
+}
+
+[node name="Sunflower" instance=ExtResource("1_1m61m")]
+script = ExtResource("2_u8tcu")
+sun_cost = 50
+
+[node name="Timer" type="Timer" parent="." index="1"]
+wait_time = 10.0
+autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="2"]
+texture = ExtResource("3_tgsc0")
+hframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3"]
+libraries = {
+&"": SubResource("AnimationLibrary_ev5vf")
+}
+autoplay = "idle"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

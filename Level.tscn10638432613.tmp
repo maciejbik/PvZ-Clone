@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://x5uikuc11sss"]
+
+[ext_resource type="PackedScene" uid="uid://bdpb8embua7k3" path="res://Scenes/zombie.tscn" id="1_2nifc"]
+[ext_resource type="Script" uid="uid://6xstvyedkd40" path="res://Scripts/level.gd" id="1_wkftn"]
+[ext_resource type="PackedScene" uid="uid://cncqljbui06hg" path="res://Scenes/peashooter.tscn" id="3_q4iis"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2nifc"]
+font_size = 80
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_color = Color(1, 0.6392157, 0, 1)
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2nifc"]
+size = Vector2(20, 648)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_wkftn")
+sun = 1500
+zombie_scene = ExtResource("1_2nifc")
+selected_plant_scene = ExtResource("3_q4iis")
+
+[node name="Zombie_spawn" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="Labels" type="Node" parent="."]
+
+[node name="GameOVER" type="Label" parent="Labels"]
+offset_right = 1153.0
+offset_bottom = 648.0
+text = "ZOMBIES ATE 
+YOUR BRAINS!"
+label_settings = SubResource("LabelSettings_2nifc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sun_meter" type="Label" parent="Labels"]
+offset_left = 20.0
+offset_top = 568.0
+offset_right = 90.0
+offset_bottom = 591.0
+text = "SUN: 450"
+
+[node name="SunflowerButton" type="Button" parent="."]
+offset_left = 25.0
+offset_top = 464.0
+offset_right = 131.0
+offset_bottom = 533.0
+text = "SUNFLOWER"
+
+[node name="PeashooterButton" type="Button" parent="."]
+offset_left = 150.0
+offset_top = 464.0
+offset_right = 256.0
+offset_bottom = 533.0
+text = "PEASHOOTER"
+
+[node name="GameOverZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameOverZone"]
+position = Vector2(-10, 324)
+shape = SubResource("RectangleShape2D_2nifc")
+
+[connection signal="timeout" from="Zombie_spawn" to="." method="_on_zombie_spawn_timeout"]
+[connection signal="button_down" from="SunflowerButton" to="." method="_on_sunflower_button_button_down"]
+[connection signal="button_down" from="PeashooterButton" to="." method="_on_peashooter_button_button_down"]
+[connection signal="area_entered" from="GameOverZone" to="." method="_on_game_over_zone_area_entered"]

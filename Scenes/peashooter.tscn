@@ -1,0 +1,97 @@
+[gd_scene load_steps=9 format=3 uid="uid://cncqljbui06hg"]
+
+[ext_resource type="PackedScene" uid="uid://ehhr74n52kir" path="res://Scenes/plant.tscn" id="1_2y78h"]
+[ext_resource type="Script" uid="uid://b1q8l7i0wm8st" path="res://Scripts/peashooter.gd" id="2_ni37a"]
+[ext_resource type="PackedScene" uid="uid://cj8cg7rhs7ick" path="res://Scenes/pea.tscn" id="3_mhtpp"]
+[ext_resource type="Texture2D" uid="uid://bc6xym6n5006e" path="res://Sprites/peashooter.png" id="4_sc7qo"]
+
+[sub_resource type="Animation" id="Animation_sc7qo"]
+resource_name = "shoot"
+length = 0.6
+loop_mode = 1
+step = 0.1
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"shoot",
+"time": 0.3
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_76lkt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_pda51"]
+resource_name = "idle"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pda51"]
+_data = {
+&"RESET": SubResource("Animation_76lkt"),
+&"idle": SubResource("Animation_pda51"),
+&"shoot": SubResource("Animation_sc7qo")
+}
+
+[node name="peashooter" instance=ExtResource("1_2y78h")]
+script = ExtResource("2_ni37a")
+pea_scene = ExtResource("3_mhtpp")
+sun_cost = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1"]
+texture = ExtResource("4_sc7qo")
+hframes = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2"]
+libraries = {
+&"": SubResource("AnimationLibrary_pda51")
+}
+autoplay = "idle"

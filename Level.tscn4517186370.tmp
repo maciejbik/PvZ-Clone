@@ -1,0 +1,115 @@
+[gd_scene load_steps=11 format=3 uid="uid://x5uikuc11sss"]
+
+[ext_resource type="PackedScene" uid="uid://bdpb8embua7k3" path="res://Scenes/zombie.tscn" id="1_2nifc"]
+[ext_resource type="Script" uid="uid://6xstvyedkd40" path="res://Scripts/level.gd" id="1_wkftn"]
+[ext_resource type="Texture2D" uid="uid://c1etuuqs8xj2u" path="res://Sprites/seed_sunflower.png" id="3_wkftn"]
+[ext_resource type="Texture2D" uid="uid://mg8xro5mhwgf" path="res://Sprites/Sprite-0004.png" id="4_q4iis"]
+[ext_resource type="PackedScene" uid="uid://c8expkq3vw6qx" path="res://Scenes/sun.tscn" id="4_wkftn"]
+[ext_resource type="Texture2D" uid="uid://c3c7wnehhpqug" path="res://Sprites/shovel.png" id="6_m3clv"]
+[ext_resource type="Script" uid="uid://b0slu70laflge" path="res://wave_generator.gd" id="7_mxnmf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2nifc"]
+font_size = 80
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_color = Color(1, 0.6392157, 0, 1)
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mxnmf"]
+font_size = 44
+font_color = Color(1, 1, 0, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_color = Color(0.7982821, 0.639379, 3.85046e-07, 1)
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2nifc"]
+size = Vector2(20, 648)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_wkftn")
+sun = 100
+sun_scene = ExtResource("4_wkftn")
+zombie_scene = ExtResource("1_2nifc")
+
+[node name="Labels" type="Node" parent="."]
+
+[node name="GameOVER" type="Label" parent="Labels"]
+visible = false
+offset_right = 1153.0
+offset_bottom = 648.0
+text = "ZOMBIES ATE 
+YOUR BRAINS!"
+label_settings = SubResource("LabelSettings_2nifc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sun_meter" type="Label" parent="Labels"]
+offset_left = 501.0
+offset_top = 5.0
+offset_right = 691.0
+offset_bottom = 66.0
+text = "SUN: 100"
+label_settings = SubResource("LabelSettings_mxnmf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SunflowerButton" type="Button" parent="."]
+offset_left = 94.0
+offset_top = 43.0
+offset_right = 166.0
+offset_bottom = 115.0
+icon = ExtResource("3_wkftn")
+
+[node name="PeashooterButton" type="Button" parent="."]
+offset_left = 186.0
+offset_top = 45.0
+offset_right = 258.0
+offset_bottom = 117.0
+icon = ExtResource("4_q4iis")
+
+[node name="ShovelButton" type="Button" parent="."]
+offset_left = 108.0
+offset_top = 541.0
+offset_right = 180.0
+offset_bottom = 613.0
+icon = ExtResource("6_m3clv")
+
+[node name="GameOverZone" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameOverZone"]
+position = Vector2(-10, 324)
+shape = SubResource("RectangleShape2D_2nifc")
+
+[node name="Timers" type="Node" parent="."]
+
+[node name="Sun_spawn" type="Timer" parent="Timers"]
+wait_time = 5.0
+autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Wave_generator" type="Node" parent="."]
+script = ExtResource("7_mxnmf")
+
+[node name="Zombie_spawn" type="Timer" parent="Wave_generator"]
+wait_time = 15.0
+autostart = true
+
+[node name="Spawn_delay" type="Timer" parent="Wave_generator"]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="button_down" from="SunflowerButton" to="." method="_on_sunflower_button_button_down"]
+[connection signal="button_up" from="SunflowerButton" to="." method="_on_sunflower_button_button_up"]
+[connection signal="button_down" from="PeashooterButton" to="." method="_on_peashooter_button_button_down"]
+[connection signal="button_up" from="PeashooterButton" to="." method="_on_peashooter_button_button_up"]
+[connection signal="button_down" from="ShovelButton" to="." method="_on_shovel_button_button_down"]
+[connection signal="button_up" from="ShovelButton" to="." method="_on_shovel_button_button_up"]
+[connection signal="area_entered" from="GameOverZone" to="." method="_on_game_over_zone_area_entered"]
+[connection signal="timeout" from="Timers/Sun_spawn" to="." method="_on_sun_spawn_timeout"]
+[connection signal="timeout" from="Wave_generator/Zombie_spawn" to="Wave_generator" method="_on_zombie_spawn_timeout"]
+[connection signal="timeout" from="Wave_generator/Spawn_delay" to="Wave_generator" method="_on_spawn_delay_timeout"]
